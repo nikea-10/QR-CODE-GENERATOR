@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Gerador de QR Code | Crie códigos QR personalizados grátis</title>
+  <meta name="description" content="Crie QR Codes personalizados com cores, tamanhos e formatos diferentes. Totalmente grátis e online. Geração local, sem coleta de dados!" />
+  <meta name="keywords" content="qr code, gerador qr code, criar qr code, qr code grátis, qr code colorido, qr code online, qr code personalizado" />
+  <meta name="author" content="Seu Nome ou Nome do Site" />
+
+  <meta name="description" lang="en" content="Generate personalized QR Codes for free. Choose color, size, format and download your QR Code instantly. 100% privacy." />
+  <meta name="keywords" lang="en" content="qr code generator, free qr code, custom qr code, colored qr code, generate qr code, online qr code" />
+
+  <meta property="og:title" content="Gerador de QR Code Grátis e Personalizado" />
+  <meta property="og:description" content="Crie QR Codes com cor, formato e tamanho personalizados. Grátis e sem coleta de dados!" />
+  <meta property="og:image" content="https://seusite.netlify.app/preview.png" />
+  <meta property="og:url" content="https://seusite.netlify.app" />
+  <meta property="og:type" content="website" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gerador de QR Code Personalizado" />
+  <meta name="twitter:description" content="Gere QR Codes gratuitos, coloridos e com tamanho e formato personalizados. 100% privacidade!" />
+  <meta name="twitter:image" content="https://seusite.netlify.app/preview.png" />
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8271228078600568" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Gerador de QR Code</h1>
+    </header>
+
+    <div class="content">
+      <div class="left">
+        <div class="qr-preview" id="qr-container">
+          <canvas id="qr-code"></canvas>
+        </div>
+      </div>
+
+      <div class="right">
+        <label for="qr-text">Digite o texto ou link:</label>
+        <input type="text" id="qr-text" placeholder="https://exemplo.com" aria-label="Digite o texto ou link para gerar o QR Code" autocomplete="off" />
+        <div class="error-msg" id="qr-error"></div>
+
+        <label for="qr-color">Selecione a cor do QR Code:</label>
+        <div class="color-picker">
+          <input type="color" id="qr-color" aria-label="Escolher cor" value="#000000" />
+          <div class="preset-colors">
+            <button type="button" class="preset-color" style="background:#000000" data-color="#000000" aria-label="Preto"></button>
+            <button type="button" class="preset-color" style="background:#1976d2" data-color="#1976d2" aria-label="Azul"></button>
+            <button type="button" class="preset-color" style="background:#d32f2f" data-color="#d32f2f" aria-label="Vermelho"></button>
+            <button type="button" class="preset-color" style="background:#388e3c" data-color="#388e3c" aria-label="Verde"></button>
+            <button type="button" class="preset-color" style="background:#fbc02d" data-color="#fbc02d" aria-label="Amarelo"></button>
+            <button type="button" class="preset-color" style="background:#8e24aa" data-color="#8e24aa" aria-label="Roxo"></button>
+            <button type="button" class="preset-color" style="background:#ff9800" data-color="#ff9800" aria-label="Laranja"></button>
+          </div>
+        </div>
+
+        <label for="qr-size">Tamanho:</label>
+        <select id="qr-size" aria-label="Tamanho do QR Code">
+          <option value="150">Pequeno (150x150)</option>
+          <option value="250" selected>Médio (250x250)</option>
+          <option value="350">Grande (350x350)</option>
+        </select>
+
+        <label for="qr-format">Formato para salvar:</label>
+        <select id="qr-format" aria-label="Formato do arquivo para salvar">
+          <option value="png">PNG</option>
+          <option value="jpeg">JPEG</option>
+          <option value="webp">WEBP</option>
+          <option value="svg">SVG</option>
+        </select>
+        <small style="display: block; color: #777; margin-top: -5px;">WEBP recomendado</small>
+
+        <button class="btn" id="btn-gerar" onclick="generateQR()">Gerar QR Code</button>
+        <button class="btn" id="btn-salvar" onclick="saveQR()" disabled>Salvar QR Code</button>
+      </div>
+    </div>
+
+    <footer>
+      <a onclick="abrirModal('politica')">Política de Privacidade</a> | 
+      <a onclick="abrirModal('termos')">Termos de Uso</a>
+    </footer>
+  </div>
+
+  <!-- Modais -->
+  <div id="modal-politica" class="modal" tabindex="-1">
+    <div class="modal-content">
+      <span class="close-btn" onclick="fecharModal('politica')" tabindex="0" aria-label="Fechar modal de política">&times;</span>
+      <h2>Política de Privacidade</h2>
+      <p>Este site não coleta nenhum dado pessoal. Os QR Codes gerados são processados localmente no seu navegador.</p>
+      <p>Não armazenamos nem compartilhamos informações com terceiros.</p>
+    </div>
+  </div>
+
+  <div id="modal-termos" class="modal" tabindex="-1">
+    <div class="modal-content">
+      <span class="close-btn" onclick="fecharModal('termos')" tabindex="0" aria-label="Fechar modal de termos">&times;</span>
+      <h2>Termos de Uso</h2>
+      <p>O uso deste gerador de QR Codes é gratuito e fornecido "como está", sem garantias.</p>
+      <p>Você é responsável pelo conteúdo que inserir para gerar os códigos.</p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
